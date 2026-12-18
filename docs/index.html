@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forma — Modular furniture studio</title>
+    <script type="module" crossorigin src="./assets/index-CQto-ljr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DCR23uhA.css">
+  </head>
+  <body>
+    <header>
+      <strong><i>◩</i> forma</strong><small>FURNITURE STUDIO</small>
+      <nav>
+        <button id="save">Save</button><button id="share">Share ↗</button>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="label">01 / COLLECTION &nbsp; — &nbsp; STORAGE</div>
+        <h1>Linea<span>.</span></h1>
+        <div id="view"></div>
+        <div class="tools">
+          <button id="reset">↺ &nbsp; Reset view</button
+          ><button id="rotate">360°</button
+          ><button id="decor">Styling: on</button>
+        </div>
+        <div class="caption">
+          Drag to orbit · Select a bay to change its front
+        </div>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>Configure</h2>
+          <button id="clear">Start over</button>
+        </div>
+        <article>
+          <div class="row"><b>Dimensions</b><span id="size"></span></div>
+          <div id="steps"></div>
+        </article>
+        <article>
+          <div class="row"><b>Finish</b><span id="material"></span></div>
+          <div id="colors"></div>
+        </article>
+        <article>
+          <div class="row"><b>Front layout</b><span>Tap to cycle</span></div>
+          <div id="grid"></div>
+          <div class="legend">
+            Open &nbsp; / &nbsp; Door &nbsp; / &nbsp; Drawers
+          </div>
+        </article>
+        <footer>
+          <div class="row">
+            <b>Estimated total</b><strong id="price"></strong>
+          </div>
+          <button id="export">Download specification &nbsp; ↓</button
+          ><small>Illustrative pricing in EUR · Decor excluded</small>
+        </footer>
+      </aside>
+    </main>
+    <output hidden></output>
+  </body>
+</html>
