@@ -7,55 +7,64 @@
   </head>
   <body>
     <header>
-      <strong><i>◩</i> forma</strong><small>FURNITURE STUDIO</small>
-      <nav>
-        <button id="save">Save</button><button id="share">Share ↗</button>
-      </nav>
+      <strong class="wordmark">forma</strong><small>Furniture studio</small>
+      <div class="project-actions" aria-label="Project actions" role="group">
+        <button id="save" type="button">Save draft</button>
+        <button id="share" type="button">Share</button>
+      </div>
     </header>
     <main>
-      <section>
-        <div class="label">01 / COLLECTION &nbsp; — &nbsp; STORAGE</div>
-        <h1>Linea<span>.</span></h1>
-        <div id="view"></div>
-        <div class="tools">
-          <button id="reset">↺ &nbsp; Reset view</button
-          ><button id="rotate">360°</button
-          ><button id="decor">Styling: on</button>
+      <section class="stage" aria-labelledby="product-name">
+        <div class="stage-head">
+          <div><h1 id="product-name">Linea</h1><p>Modular shelving</p></div>
+          <div class="measure"><span id="size"></span><small>Width × height × depth</small></div>
         </div>
-        <div class="caption">
-          Drag to orbit · Select a bay to change its front
+        <div class="viewport">
+          <div id="view" aria-hidden="true"></div>
+          <div id="elevation" aria-hidden="true" hidden></div>
+        </div>
+        <div class="stage-footer">
+          <p id="preview-hint" role="status">Drag to orbit, or select a bay to change its front.</p>
+          <div class="tools" role="group" aria-label="Preview controls">
+            <button id="reset" type="button">Reset view</button>
+            <button id="rotate" type="button" aria-pressed="false">Rotate</button>
+            <button id="decor" type="button" aria-pressed="true">Styling</button>
+          </div>
         </div>
       </section>
-      <aside>
+      <section class="config" aria-labelledby="config-title">
         <div class="row">
-          <h2>Configure</h2>
-          <button id="clear">Start over</button>
+          <h2 id="config-title">Configure</h2>
+          <button id="clear" type="button">Start over</button>
         </div>
-        <article>
-          <div class="row"><b>Dimensions</b><span id="size"></span></div>
+        <section class="setting" aria-labelledby="dimensions-title">
+          <h3 id="dimensions-title">Dimensions</h3>
           <div id="steps"></div>
-        </article>
-        <article>
-          <div class="row"><b>Finish</b><span id="material"></span></div>
+        </section>
+        <section class="setting" aria-labelledby="finish-title">
+          <h3 id="finish-title">Finish</h3>
           <div id="colors"></div>
-        </article>
-        <article>
-          <div class="row"><b>Front layout</b><span>Tap to cycle</span></div>
+        </section>
+        <section class="setting" aria-labelledby="layout-title">
+          <h3 id="layout-title">Front layout</h3>
+          <p id="layout-help">Select a bay to cycle through open, door and drawers.</p>
           <div id="grid"></div>
-          <div class="legend">
-            Open &nbsp; / &nbsp; Door &nbsp; / &nbsp; Drawers
-          </div>
-        </article>
-        <footer>
+        </section>
+        <section class="estimate" aria-labelledby="estimate-title">
           <div class="row">
-            <b>Estimated total</b><strong id="price"></strong>
+            <h3 id="estimate-title">Estimated total</h3>
+            <strong id="price" aria-live="polite"></strong>
           </div>
-          <button id="export">Download specification &nbsp; ↓</button
-          ><small>Illustrative pricing in EUR · Decor excluded</small>
-        </footer>
-      </aside>
+          <details>
+            <summary>Price breakdown</summary>
+            <dl id="price-lines"></dl>
+          </details>
+          <button id="export" type="button">Download specification</button>
+          <small>Illustrative pricing in EUR. Styling excluded.</small>
+        </section>
+      </section>
     </main>
-    <output hidden></output>
+    <output></output>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
