@@ -4,6 +4,8 @@
 
 Design a shelving unit in the browser and export a specification before requesting a furniture quote. The model is generated from dimensions and module types. There are no product renders to preload.
 
+![Forma: configurable oak shelving with a live estimate](preview.png)
+
 1. Change the number of columns, then click a bay to cycle through open storage, a door and drawers.
 2. Compare oak and walnut, rotate the model and switch styling off. Styling never affects the quote.
 3. Download the text specification or share a snapshot. Pricing is illustrative, in EUR. This is not a manufacturing drawing.
