@@ -3,22 +3,25 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { finishes } from "./model";
 
-export function studio(host, select) {
+export function studio(host, select, onAvailabilityChange) {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+  if (!context) return null;
+
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
-  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
+  const renderer = new T.WebGLRenderer({ canvas, context, alpha: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
-  const canvas = renderer.domElement;
   host.append(canvas);
   const controls = new OrbitControls(camera, canvas);
   controls.enablePan = false;
   controls.enableZoom = false;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minPolarAngle = 0.4;
-  const sun = new T.DirectionalLight(0xfff6e5, 2.1);
-  sun.position.set(-4, 7, 5);
+  const sun = new T.DirectionalLight(0xfff7eb, 1.9);
+  sun.position.set(-3.2, 7, 5);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -5, right: 5, bottom: -5, top: 5 });
   sun.shadow.mapSize.set(2048, 2048);
@@ -27,7 +30,7 @@ export function studio(host, select) {
   scene.add(sun, new T.HemisphereLight(0xffffff, 0xe3cec0, 1.8));
   const floor = new T.Mesh(
     new T.PlaneGeometry(80, 80),
-    new T.ShadowMaterial({ opacity: 0.19 }),
+    new T.ShadowMaterial({ opacity: 0.14 }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
@@ -39,8 +42,9 @@ export function studio(host, select) {
     dirty = true;
   function fit() {
     const w = host.clientWidth,
-      h = host.clientHeight,
-      aspect = w / h;
+      h = host.clientHeight;
+    if (!w || !h || !width) return;
+    const aspect = w / h;
     renderer.setSize(w, h);
     const size = Math.max((width + 1.25) / aspect, height + 2.25);
     Object.assign(camera, {
@@ -61,6 +65,11 @@ export function studio(host, select) {
   }
   reset();
   controls.addEventListener("change", () => (dirty = true));
+  canvas.addEventListener("webglcontextlost", () => {
+    controls.autoRotate = false;
+    onAvailabilityChange(false);
+  });
+  canvas.addEventListener("webglcontextrestored", () => onAvailabilityChange(true));
   renderer.setAnimationLoop(() => {
     if (controls.autoRotate) controls.update();
     if (dirty) {

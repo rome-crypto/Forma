@@ -29,12 +29,16 @@ export function summary(p) {
     dimensions: `${p.width * 44} × ${p.height * 38 + 14} × 36 cm`,
     material: finishes[p.finish][0],
     counts,
-    total:
-      80 +
-      p.fronts.length * (79 + finishes[p.finish][2]) +
-      counts[1] * 38 +
-      counts[2] * 69,
+    total: priceLines(p, counts).reduce((total, [, count, price]) => total + count * price, 0),
   };
+}
+export function priceLines(p, counts) {
+  return [
+    ["Base", 1, 80],
+    ["Bays", p.fronts.length, 79 + finishes[p.finish][2]],
+    ["Doors", counts[1], 38],
+    ["Drawer sets", counts[2], 69],
+  ];
 }
 export function resize(p, width, height) {
   const fronts = Array.from({ length: width * height }, (_, i) =>
